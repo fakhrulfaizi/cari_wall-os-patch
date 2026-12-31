@@ -1,0 +1,9 @@
+[General]
+showlogo=hidden
+showClock=true
+logo=/usr/share/sddm/themes/breeze/default-logo.svg
+type=image
+color=#000080
+fontSize=10
+background=wallpaper.jpg
+needsFullUserModel=false

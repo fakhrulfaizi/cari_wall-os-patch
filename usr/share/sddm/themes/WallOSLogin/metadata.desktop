@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=Wall OS Login
+Description=Wall OS login screen
+Author=Papa
+Copyright=Papa
+License=GPL
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=WallOSLogin
+Theme-API=2.0
+QtVersion=6

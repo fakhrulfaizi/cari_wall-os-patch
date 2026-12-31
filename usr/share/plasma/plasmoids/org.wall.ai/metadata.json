@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "org.wall.ai",
+    "Name": "Pelayan Wall (AI)",
+    "Description": "Pelayan Wall (AI) assistant",
+    "Icon": "user-available",
+    "Authors": [
+      {
+        "Name": "Wall OS"
+      }
+    ]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

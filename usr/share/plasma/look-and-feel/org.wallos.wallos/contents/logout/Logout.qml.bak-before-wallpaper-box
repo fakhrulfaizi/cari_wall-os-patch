@@ -1,0 +1,146 @@
+import QtQuick
+
+Item {
+    id: root
+
+    signal logoutRequested()
+    signal haltRequested()
+    signal haltUpdateRequested()
+    signal suspendRequested(int spdMethod)
+    signal rebootRequested()
+    signal rebootUpdateRequested()
+    signal rebootRequested2(int opt)
+    signal cancelRequested()
+    signal lockScreenRequested()
+
+    property var screenRect
+    property var screenGeometry
+    property int logoutType: 0
+
+    readonly property string questionText: sdtype === 2 ? "Nak shutdown?" : sdtype === 1 ? "Nak restart?" : "Nak log out?"
+
+    function yesClicked() {
+        if (sdtype === 2)
+            root.haltRequested()
+        else if (sdtype === 1)
+            root.rebootRequested()
+        else
+            root.logoutRequested()
+    }
+
+    focus: true
+    Keys.onEscapePressed: root.cancelRequested()
+    Keys.onPressed: function(event) {
+        if (event.key === Qt.Key_Y)
+            root.yesClicked()
+        else if (event.key === Qt.Key_N)
+            root.cancelRequested()
+    }
+
+    Component.onCompleted: {
+        root.forceActiveFocus()
+        if (sdtype === 0 || sdtype === 3)
+            Qt.callLater(function() { root.logoutRequested() })
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: "#000060"
+        opacity: 0.94
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: root.cancelRequested()
+    }
+
+    Rectangle {
+        id: box
+        width: 420
+        height: 220
+        anchors.centerIn: parent
+        color: "#000040"
+        border.color: "#4da3ff"
+        border.width: 2
+        radius: 8
+
+        MouseArea {
+            anchors.fill: parent
+        }
+
+        Text {
+            id: title
+            text: "Wall OS"
+            color: "white"
+            font.pixelSize: 28
+            font.bold: true
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: parent.top
+            anchors.topMargin: 28
+        }
+
+        Text {
+            text: root.questionText
+            color: "white"
+            font.pixelSize: 22
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: title.bottom
+            anchors.topMargin: 18
+        }
+
+        Row {
+            spacing: 24
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 32
+
+            Rectangle {
+                width: 120
+                height: 44
+                radius: 6
+                color: yesMouse.containsMouse ? "#0070d0" : "#0050a0"
+                border.color: "white"
+                border.width: 1
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "Yes"
+                    color: "white"
+                    font.pixelSize: 18
+                    font.bold: true
+                }
+
+                MouseArea {
+                    id: yesMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: root.yesClicked()
+                }
+            }
+
+            Rectangle {
+                width: 120
+                height: 44
+                radius: 6
+                color: noMouse.containsMouse ? "#0070d0" : "#003060"
+                border.color: "white"
+                border.width: 1
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "No"
+                    color: "white"
+                    font.pixelSize: 18
+                    font.bold: true
+                }
+
+                MouseArea {
+                    id: noMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: root.cancelRequested()
+                }
+            }
+        }
+    }
+}

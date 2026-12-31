@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Id": "org.wall.clock",
+        "Name": "Wall Clock",
+        "Description": "Retro round clock for Wall OS",
+        "Icon": "org.kde.plasma.analogclock",
+        "Category": "Date and Time"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

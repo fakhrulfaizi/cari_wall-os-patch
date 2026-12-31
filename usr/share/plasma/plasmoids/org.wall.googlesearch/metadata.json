@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Id": "org.wall.googlesearch",
+        "Name": "Google Search",
+        "Description": "Search Google from taskbar",
+        "Icon": "internet-web-browser",
+        "Category": "Utilities"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

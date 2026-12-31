@@ -1,0 +1,7 @@
+[SddmGreeterTheme]
+Name=Wall OS
+Description=Wall OS login
+Author=Papa
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6
