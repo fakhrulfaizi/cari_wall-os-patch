@@ -1,0 +1,15 @@
+#!/bin/bash
+REPO="https://github.com/fakhrulfaizi/cari_wall-os-patch.git"
+STATE="$HOME/.local/share/wall-os-patch-version"
+TMP="$(mktemp -d)"
+git clone --depth 1 -q "$REPO" "$TMP/patch" || exit 1
+NEW="$(git -C "$TMP/patch" rev-parse HEAD)"
+OLD="$(cat "$STATE" 2>/dev/null)"
+if [ "$1" = "--install" ]; then
+  pkexec cp -a "$TMP/patch/usr/." /usr/ && mkdir -p "$(dirname "$STATE")" && echo "$NEW" > "$STATE" && notify-send "Wall OS" "Patch siap install. Log out dan log in semula."
+elif [ "$NEW" != "$OLD" ]; then
+  notify-send "Wall OS Update" "Patch baru ada. Buka terminal dan taip: wall-update --install"
+else
+  echo "Wall OS dah paling baru."
+fi
+rm -rf "$TMP"

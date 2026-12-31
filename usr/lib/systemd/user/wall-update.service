@@ -1,0 +1,5 @@
+[Unit]
+Description=Check Wall OS patch update
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/wall-update
